@@ -10,18 +10,21 @@ class CustomTextfilled extends StatefulWidget {
     this.controller,
     this.validator,
     super.key,
+    this.isPassword = false,
   });
   final String? title;
   final String? hintText;
   final String? prefixIconPath;
   final TextEditingController? controller;
   final String? Function(String?)? validator;
+  final bool isPassword;
 
   @override
   State<CustomTextfilled> createState() => _CustomTextfilledState();
 }
 
 class _CustomTextfilledState extends State<CustomTextfilled> {
+  late bool isPassword = widget.isPassword;
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -30,11 +33,25 @@ class _CustomTextfilledState extends State<CustomTextfilled> {
         if (widget.title != null)
           Text(widget.title!, style: Theme.of(context).textTheme.titleMedium),
         TextFormField(
+          autovalidateMode: AutovalidateMode.onUserInteraction,
+          obscureText: isPassword,
           controller: widget.controller,
           validator: widget.validator,
           decoration: InputDecoration(
             hintText: widget.hintText,
             hintStyle: Theme.of(context).textTheme.titleMedium,
+            suffixIcon: widget.isPassword
+                ? IconButton(
+                    onPressed: () {
+                      setState(() {
+                        isPassword = !isPassword;
+                      });
+                    },
+                    icon: Icon(
+                      isPassword ? Icons.visibility_off : Icons.remove_red_eye,
+                    ),
+                  )
+                : null,
             prefixIcon: widget.prefixIconPath != null
                 ? Padding(
                     padding: const EdgeInsets.all(16.0),
@@ -66,7 +83,7 @@ class _CustomTextfilledState extends State<CustomTextfilled> {
   InputBorder _getBorderStyle() {
     return OutlineInputBorder(
       borderRadius: BorderRadius.circular(16),
-      borderSide: BorderSide(color: Theme.of(context).splashColor),
+      borderSide: BorderSide(color: Theme.of(context).shadowColor),
     );
   }
 }

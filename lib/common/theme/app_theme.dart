@@ -7,8 +7,11 @@ class AppTheme {
     scaffoldBackgroundColor: AppColors.lightBgColor,
     textTheme: _getThextTheme(AppColors.lightTextColor),
     hintColor: AppColors.greyColor,
-    splashColor: AppColors.greyColor,
+    shadowColor: AppColors.greyColor,
+    splashColor: AppColors.lightBgColor,
     hoverColor: AppColors.lightTextColor,
+    focusColor: AppColors.mainColor,
+    canvasColor: AppColors.lightBgColor,
     dividerColor: AppColors.mainColor,
     dividerTheme: DividerThemeData(color: AppColors.mainColor),
     appBarTheme: AppBarTheme(
@@ -21,14 +24,32 @@ class AppTheme {
       ),
       iconTheme: IconThemeData(color: AppColors.mainColor),
     ),
+    bottomNavigationBarTheme: BottomNavigationBarThemeData(
+      backgroundColor: AppColors.mainColor,
+      showSelectedLabels: true,
+      selectedLabelStyle: TextStyle(
+        color: AppColors.lightBgColor,
+        fontWeight: FontWeight.w700,
+        fontSize: 12,
+      ),
+      elevation: 0,
+      showUnselectedLabels: true,
+      type: BottomNavigationBarType.fixed,
+
+      unselectedItemColor: AppColors.lightBgColor,
+      selectedItemColor: AppColors.lightBgColor,
+    ),
   );
   static ThemeData darkTheme = ThemeData(
     colorScheme: ColorScheme.fromSeed(seedColor: AppColors.mainColor),
     scaffoldBackgroundColor: AppColors.darktBgColor,
     textTheme: _getThextTheme(AppColors.darkTextColor),
     hintColor: AppColors.darkTextColor,
-    splashColor: AppColors.mainColor,
+    splashColor: AppColors.darktBgColor,
+    shadowColor: AppColors.mainColor,
     hoverColor: AppColors.darkTextColor,
+    focusColor: AppColors.lightBgColor,
+    canvasColor: AppColors.mainColor,
     dividerColor: AppColors.mainColor,
     dividerTheme: DividerThemeData(color: AppColors.mainColor),
     appBarTheme: AppBarTheme(
@@ -40,6 +61,21 @@ class AppTheme {
         fontWeight: FontWeight.w400,
       ),
       iconTheme: IconThemeData(color: AppColors.mainColor),
+    ),
+    bottomNavigationBarTheme: BottomNavigationBarThemeData(
+      backgroundColor: AppColors.darktBgColor,
+      showSelectedLabels: true,
+      selectedLabelStyle: TextStyle(
+        color: AppColors.darkTextColor,
+        fontWeight: FontWeight.w700,
+        fontSize: 12,
+      ),
+      elevation: 20,
+      showUnselectedLabels: true,
+      type: BottomNavigationBarType.fixed,
+
+      unselectedItemColor: AppColors.lightBgColor,
+      selectedItemColor: AppColors.lightBgColor,
     ),
   );
 }

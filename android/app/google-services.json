@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "176941530185",
+    "project_id": "evently-app-a16bb",
+    "storage_bucket": "evently-app-a16bb.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:176941530185:android:ea059e956a923b6df31398",
+        "android_client_info": {
+          "package_name": "com.example.evently"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyADfspzWckknjm5GPQbmwX-oEOg8tGnim8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

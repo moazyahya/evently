@@ -1,7 +1,7 @@
 import 'package:evently/common/app_assets.dart';
 import 'package:evently/screens/on_boarding_screen/on_boarding_screens.dart';
 import 'package:evently/common/theme/app_colors.dart';
-import 'package:evently/widgets/custom_main_button.dart';
+import 'package:evently/common/widgets/custom_main_button.dart';
 import 'package:flutter/material.dart';
 
 class MainOnboardingScreen extends StatelessWidget {

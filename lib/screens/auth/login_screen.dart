@@ -1,34 +1,78 @@
 import 'package:evently/common/app_assets.dart';
+import 'package:evently/common/network/auth_services.dart';
+import 'package:evently/common/widgets/snakebar_helper.dart';
+import 'package:evently/models/user_model.dart';
 import 'package:evently/screens/auth/forget_password_screen.dart';
 import 'package:evently/screens/auth/sign_screen.dart';
 import 'package:evently/common/theme/app_colors.dart';
-import 'package:evently/widgets/custom_main_button.dart';
-import 'package:evently/widgets/custom_outlined_button.dart';
-import 'package:evently/widgets/custom_textFilled.dart';
+import 'package:evently/common/widgets/custom_main_button.dart';
+import 'package:evently/common/widgets/custom_outlined_button.dart';
+import 'package:evently/common/widgets/custom_textFilled.dart';
+import 'package:evently/screens/home/main_layer.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
-class LoginScreen extends StatelessWidget {
+class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
   static const String routeName = '/loginCsreen';
+
+  @override
+  State<LoginScreen> createState() => _LoginScreenState();
+}
+
+class _LoginScreenState extends State<LoginScreen> {
+  TextEditingController emailController = TextEditingController();
+  TextEditingController passwordController = TextEditingController();
+  GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+  bool isLoading = false;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
+        child: Form(
+          key: _formKey,
           child: SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 Image.asset(AppAssets.eventlyLogo, width: 136, height: 186),
                 SizedBox(height: 24),
                 CustomTextfilled(
-                  hintText: 'Email',
+                  validator: (value) {
+                    bool isValidEmail = RegExp(
+                      r'^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$',
+                    ).hasMatch(value ?? "");
+
+                    if (isValidEmail == false) {
+                      return "Email Not Vailed";
+                    }
+                    return null;
+                  },
+                  controller: emailController,
+                  hintText: 'Email', //TODO:Localization
                   prefixIconPath: AppAssets.mailIcon,
                 ),
                 SizedBox(height: 16),
                 CustomTextfilled(
+                  isPassword: true,
+                  validator: (value) {
+                    String? validatePassword(String value) {
+                      RegExp regex = RegExp(
+                        r'^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[!@#\$&*~]).{8,}$',
+                      );
+                      if (value.isEmpty) {
+                        return 'Please enter password';
+                      } else {
+                        if (!regex.hasMatch(value)) {
+                          return 'Enter valid password';
+                        } else {
+                          return null;
+                        }
+                      }
+                    }
+                  },
+                  controller: passwordController,
                   hintText: 'password',
                   prefixIconPath: AppAssets.passwordIcon,
                 ),
@@ -56,10 +100,42 @@ class LoginScreen extends StatelessWidget {
                     ),
                   ],
                 ),
-                CustomMainButton(
-                  text: 'Login',
-                  onPressed: () {},
-                ), //TODO:localozation
+                if (isLoading)
+                  Center(child: CircularProgressIndicator())
+                else
+                  CustomMainButton(
+                    text: 'Login',
+                    onPressed: () async {
+                      if (_formKey.currentState!.validate()) {
+                        try {
+                          setState(() {
+                            isLoading = true;
+                          });
+                          UserModel? user = await AuthServices.login(
+                            emailController.text,
+                            passwordController.text,
+                          );
+
+                          SnakebarHelper.showSuccessSnakeBar(
+                            "Logged in",
+                            context,
+                          );
+                          Navigator.of(
+                            context,
+                          ).pushReplacementNamed(MainLayer.routname);
+                        } catch (e) {
+                          SnakebarHelper.showErrorSnakeBar(
+                            e.toString(),
+                            context,
+                          );
+                        }
+                      } else {
+                        setState(() {
+                          isLoading = false;
+                        });
+                      }
+                    },
+                  ), //TODO:localozation
                 SizedBox(height: 24),
                 Text.rich(
                   TextSpan(

@@ -1,5 +1,5 @@
 import 'package:evently/common/app_assets.dart';
-import 'package:evently/widgets/custom_main_button.dart';
+import 'package:evently/common/widgets/custom_main_button.dart';
 import 'package:flutter/material.dart';
 
 class ForgetPasswordScreen extends StatelessWidget {
