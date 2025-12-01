@@ -4,6 +4,7 @@ import 'package:evently/common/theme/app_colors.dart';
 import 'package:evently/common/widgets/custom_main_button.dart';
 import 'package:evently/common/widgets/custom_textFilled.dart';
 import 'package:evently/common/widgets/snakebar_helper.dart';
+import 'package:evently/l10n/app_localizations.dart';
 import 'package:evently/models/user_model.dart';
 import 'package:evently/screens/home/main_layer.dart';
 import 'package:flutter/material.dart';
@@ -26,7 +27,9 @@ class _SignScreenState extends State<SignScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('Register')), //TODO:Localization
+      appBar: AppBar(
+        title: Text(AppLocalizations.of(context)!.register),
+      ), //TODO:Localization
       body: SafeArea(
         child: Form(
           key: _formKey,
@@ -40,12 +43,12 @@ class _SignScreenState extends State<SignScreen> {
                 CustomTextfilled(
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return "Please Enter Your Name";
+                      return AppLocalizations.of(context)!.enterName;
                     }
                     return null;
                   },
                   controller: nameController,
-                  hintText: 'Name',
+                  hintText: AppLocalizations.of(context)!.name,
                   prefixIconPath: AppAssets.userIcon,
                 ),
                 SizedBox(height: 16),
@@ -56,12 +59,12 @@ class _SignScreenState extends State<SignScreen> {
                     ).hasMatch(value ?? "");
 
                     if (isValidEmail == false) {
-                      return "Email Not Vailed";
+                      return AppLocalizations.of(context)!.invalidEmail;
                     }
                     return null;
                   },
                   controller: emailController,
-                  hintText: 'Email',
+                  hintText: AppLocalizations.of(context)!.email,
                   prefixIconPath: AppAssets.mailIcon,
                 ),
                 SizedBox(height: 16),
@@ -73,10 +76,10 @@ class _SignScreenState extends State<SignScreen> {
                         r'^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[!@#\$&*~]).{8,}$',
                       );
                       if (value.isEmpty) {
-                        return 'Please enter password';
+                        return AppLocalizations.of(context)!.enterPassword;
                       } else {
                         if (!regex.hasMatch(value)) {
-                          return 'Enter valid password';
+                          return AppLocalizations.of(context)!.invalidPassword;
                         } else {
                           return null;
                         }
@@ -84,7 +87,7 @@ class _SignScreenState extends State<SignScreen> {
                     }
                   },
                   controller: passwordController,
-                  hintText: 'password',
+                  hintText: AppLocalizations.of(context)!.password,
                   prefixIconPath: AppAssets.passwordIcon,
                 ),
                 SizedBox(height: 16),
@@ -92,12 +95,12 @@ class _SignScreenState extends State<SignScreen> {
                   isPassword: true,
                   validator: (value) {
                     if (value != passwordController.text) {
-                      return "password not match";
+                      return AppLocalizations.of(context)!.passwordMismatch;
                     }
                     return null;
                   },
                   controller: rePasswordController,
-                  hintText: 'Re Password',
+                  hintText: AppLocalizations.of(context)!.rePassword,
                   prefixIconPath: AppAssets.passwordIcon,
                 ),
                 SizedBox(height: 16),
@@ -105,7 +108,7 @@ class _SignScreenState extends State<SignScreen> {
                   Center(child: CircularProgressIndicator())
                 else
                   CustomMainButton(
-                    text: 'Create Account',
+                    text: AppLocalizations.of(context)!.createAccount,
                     onPressed: () async {
                       if (_formKey.currentState!.validate()) {
                         try {
@@ -120,7 +123,7 @@ class _SignScreenState extends State<SignScreen> {
                             passwordController.text,
                           );
                           SnakebarHelper.showSuccessSnakeBar(
-                            "Signed up",
+                            AppLocalizations.of(context)!.signedUp,
                             context,
                           );
                           Navigator.of(
@@ -131,6 +134,9 @@ class _SignScreenState extends State<SignScreen> {
                             e.toString(),
                             context,
                           );
+                          setState(() {
+                            isLoading = false;
+                          });
                         }
                       } else {
                         setState(() {
@@ -143,9 +149,11 @@ class _SignScreenState extends State<SignScreen> {
                 Text.rich(
                   TextSpan(
                     children: [
-                      TextSpan(text: 'Already Have Account ?'),
                       TextSpan(
-                        text: ' Login ',
+                        text: AppLocalizations.of(context)!.alreadyHaveAccount,
+                      ),
+                      TextSpan(
+                        text: AppLocalizations.of(context)!.login,
                         style: TextStyle(
                           color: AppColors.mainColor,
                           fontSize: 16,

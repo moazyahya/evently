@@ -8,14 +8,14 @@ class AppTheme {
     textTheme: _getThextTheme(AppColors.lightTextColor),
     hintColor: AppColors.greyColor,
     shadowColor: AppColors.greyColor,
-    splashColor: AppColors.lightBgColor,
+    cardColor: AppColors.lightBgColor,
     hoverColor: AppColors.lightTextColor,
     focusColor: AppColors.mainColor,
     canvasColor: AppColors.lightBgColor,
     dividerColor: AppColors.mainColor,
     dividerTheme: DividerThemeData(color: AppColors.mainColor),
     appBarTheme: AppBarTheme(
-      color: AppColors.lightBgColor,
+      backgroundColor: AppColors.lightBgColor,
       centerTitle: true,
       titleTextStyle: TextStyle(
         color: AppColors.mainColor,
@@ -24,6 +24,7 @@ class AppTheme {
       ),
       iconTheme: IconThemeData(color: AppColors.mainColor),
     ),
+
     bottomNavigationBarTheme: BottomNavigationBarThemeData(
       backgroundColor: AppColors.mainColor,
       showSelectedLabels: true,
@@ -45,7 +46,7 @@ class AppTheme {
     scaffoldBackgroundColor: AppColors.darktBgColor,
     textTheme: _getThextTheme(AppColors.darkTextColor),
     hintColor: AppColors.darkTextColor,
-    splashColor: AppColors.darktBgColor,
+    cardColor: AppColors.darktBgColor,
     shadowColor: AppColors.mainColor,
     hoverColor: AppColors.darkTextColor,
     focusColor: AppColors.lightBgColor,
@@ -53,7 +54,7 @@ class AppTheme {
     dividerColor: AppColors.mainColor,
     dividerTheme: DividerThemeData(color: AppColors.mainColor),
     appBarTheme: AppBarTheme(
-      color: AppColors.darktBgColor,
+      backgroundColor: AppColors.darktBgColor,
       centerTitle: true,
       titleTextStyle: TextStyle(
         color: AppColors.mainColor,
@@ -62,6 +63,7 @@ class AppTheme {
       ),
       iconTheme: IconThemeData(color: AppColors.mainColor),
     ),
+
     bottomNavigationBarTheme: BottomNavigationBarThemeData(
       backgroundColor: AppColors.darktBgColor,
       showSelectedLabels: true,

@@ -1,8 +1,11 @@
 import 'package:evently/common/app_assets.dart';
+import 'package:evently/l10n/app_localizations.dart';
+import 'package:evently/providers/app_setteing_provider.dart';
 import 'package:evently/screens/on_boarding_screen/on_boarding_screens.dart';
 import 'package:evently/common/theme/app_colors.dart';
 import 'package:evently/common/widgets/custom_main_button.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class MainOnboardingScreen extends StatelessWidget {
   const MainOnboardingScreen({super.key});
@@ -22,7 +25,7 @@ class MainOnboardingScreen extends StatelessWidget {
               Row(
                 children: [
                   Text(
-                    'Personalize Your Experience',
+                    AppLocalizations.of(context)!.personalizeExperience,
                     style: TextStyle(
                       color: AppColors.mainColor,
                       fontSize: 20,
@@ -31,20 +34,17 @@ class MainOnboardingScreen extends StatelessWidget {
                   ),
                 ],
               ),
-              Row(
-                children: [
-                  Text(
-                    'Choose your preferred theme and language to \n get started with a comfortable, tailored \n experience that suits your style.',
-                    style: Theme.of(context).textTheme.titleMedium,
-                  ),
-                ],
+              Text(
+                AppLocalizations.of(context)!.chooseThemeAndLanguage,
+                style: Theme.of(context).textTheme.titleMedium,
+                textAlign: TextAlign.start,
               ),
               Column(
                 children: [
                   Row(
                     children: [
                       Text(
-                        'Language',
+                        AppLocalizations.of(context)!.language,
                         style: TextStyle(
                           color: AppColors.mainColor,
                           fontSize: 20,
@@ -53,9 +53,20 @@ class MainOnboardingScreen extends StatelessWidget {
                       ),
                       Spacer(),
                       Switch(
-                        value: false,
-                        onChanged: (value) {},
+                        value:
+                            Provider.of<AppSetteingProvider>(
+                              context,
+                            ).currentLocale ==
+                            'en',
+                        onChanged: (value) {
+                          Provider.of<AppSetteingProvider>(
+                            context,
+                            listen: false,
+                          ).toggleTLocal();
+                        },
                         activeThumbImage: AssetImage(AppAssets.enFlag),
+                        activeThumbColor: Colors.black,
+                        inactiveThumbColor: Colors.white,
                         inactiveThumbImage: AssetImage(AppAssets.arFlag),
                       ),
                     ],
@@ -64,7 +75,7 @@ class MainOnboardingScreen extends StatelessWidget {
                   Row(
                     children: [
                       Text(
-                        'Theme',
+                        AppLocalizations.of(context)!.theme,
                         style: TextStyle(
                           color: AppColors.mainColor,
                           fontSize: 20,
@@ -73,16 +84,27 @@ class MainOnboardingScreen extends StatelessWidget {
                       ),
                       Spacer(),
                       Switch(
-                        value: true,
-                        onChanged: (value) {},
-
-                        activeThumbImage: AssetImage(AppAssets.sunIcon),
-                        inactiveThumbImage: AssetImage(AppAssets.moonIcon),
+                        value:
+                            Provider.of<AppSetteingProvider>(
+                              context,
+                            ).currentThemeMode ==
+                            ThemeMode.dark,
+                        onChanged: (value) {
+                          Provider.of<AppSetteingProvider>(
+                            context,
+                            listen: false,
+                          ).toggleTheme();
+                        },
+                        activeThumbImage: AssetImage(AppAssets.moonIcon),
+                        activeThumbColor: Colors.black,
+                        inactiveThumbImage: AssetImage(AppAssets.sunIcon),
+                        inactiveThumbColor: Colors.white,
                       ),
                     ],
                   ),
+
                   CustomMainButton(
-                    text: 'Let’s Start',
+                    text: AppLocalizations.of(context)!.letsStart,
                     onPressed: () {
                       Navigator.of(
                         context,

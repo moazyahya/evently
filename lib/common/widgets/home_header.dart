@@ -1,13 +1,18 @@
 import 'package:evently/common/theme/app_colors.dart';
+import 'package:evently/common/views/fillter_View.dart';
 import 'package:evently/gen/assets.gen.dart';
-import 'package:evently/models/category_model.dart';
+import 'package:evently/l10n/app_localizations.dart';
+import 'package:evently/providers/app_setteing_provider.dart';
+import 'package:evently/providers/auth_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
-class Header extends StatelessWidget {
-  const Header({super.key});
+class HomeHeader extends StatelessWidget {
+  const HomeHeader({super.key});
 
   @override
   Widget build(BuildContext context) {
+    CurrentAuthProvider provider = Provider.of<CurrentAuthProvider>(context);
     return Container(
       decoration: BoxDecoration(
         color: Theme.of(context).bottomNavigationBarTheme.backgroundColor,
@@ -26,7 +31,9 @@ class Header extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Welcome Back ✨', //TODO:Localization
+                        AppLocalizations.of(
+                          context,
+                        )!.welcomeback, //TODO:Localization
                         style: TextStyle(
                           color: AppColors.lightBgColor,
                           fontWeight: FontWeight.w400,
@@ -34,7 +41,7 @@ class Header extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        'John Safwat',
+                        provider.userModel?.name ?? '',
                         style: TextStyle(
                           color: AppColors.lightBgColor,
                           fontWeight: FontWeight.w700,
@@ -44,11 +51,20 @@ class Header extends StatelessWidget {
                     ],
                   ),
                   Spacer(),
-                  Image.asset(
-                    Assets.icons.sunIcon.path,
-                    color: AppColors.lightBgColor,
-                    width: 30,
-                    height: 30,
+                  InkWell(
+                    onTap: () {
+                      Provider.of<AppSetteingProvider>(
+                        context,
+                        listen: false,
+                      ).toggleTheme();
+                    },
+
+                    child: Image.asset(
+                      Assets.icons.sunIcon.path,
+                      color: AppColors.lightBgColor,
+                      width: 30,
+                      height: 30,
+                    ),
                   ),
                   SizedBox(width: 10),
                   SizedBox(
@@ -62,7 +78,12 @@ class Header extends StatelessWidget {
                           borderRadius: BorderRadius.circular(8),
                         ),
                       ),
-                      onPressed: () {},
+                      onPressed: () {
+                        Provider.of<AppSetteingProvider>(
+                          context,
+                          listen: false,
+                        ).toggleTLocal();
+                      },
                       child: Text(
                         'EN',
                         style: TextStyle(
@@ -97,73 +118,6 @@ class Header extends StatelessWidget {
             ],
           ),
         ),
-      ),
-    );
-  }
-}
-
-class fillterView extends StatefulWidget {
-  const fillterView({super.key});
-
-  @override
-  State<fillterView> createState() => _fillterViewState();
-}
-
-class _fillterViewState extends State<fillterView> {
-  int currentId = CategoryModel.Categories.first.id;
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      height: 40,
-      child: ListView.separated(
-        itemCount: CategoryModel.Categories.length,
-        scrollDirection: Axis.horizontal,
-        itemBuilder: (context, index) {
-          CategoryModel currentCategory = CategoryModel.Categories[index];
-          bool isSelected = currentId == currentCategory.id;
-          return FilterChip(
-            selected: isSelected ? true : false,
-            selectedColor: Theme.of(context).canvasColor,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(46),
-            ),
-            side: BorderSide(color: Theme.of(context).canvasColor),
-            showCheckmark: false,
-            backgroundColor: Theme.of(
-              context,
-            ).bottomNavigationBarTheme.backgroundColor,
-            label: Row(
-              children: [
-                Icon(
-                  currentCategory.icon,
-                  color: isSelected
-                      ? Theme.of(context).focusColor
-                      : AppColors.lightBgColor,
-                ),
-                SizedBox(width: 8),
-                Text(
-                  currentCategory.name,
-                  style: TextStyle(
-                    color: isSelected
-                        ? Theme.of(context).focusColor
-                        : AppColors.lightBgColor,
-                    fontWeight: FontWeight.w500,
-                    fontSize: 15,
-                  ),
-                ),
-              ],
-            ),
-            onSelected: (value) {
-              setState(() {
-                currentId = currentCategory.id;
-              });
-            },
-          );
-        },
-
-        separatorBuilder: (BuildContext context, int index) {
-          return SizedBox(width: 10);
-        },
       ),
     );
   }

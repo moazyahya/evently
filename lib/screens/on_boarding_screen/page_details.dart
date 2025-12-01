@@ -36,11 +36,7 @@ class PageDetails extends StatelessWidget {
               ),
             ],
           ),
-          Row(
-            children: [
-              Text(text2, style: Theme.of(context).textTheme.titleMedium),
-            ],
-          ),
+          Text(text2, style: Theme.of(context).textTheme.titleMedium),
         ],
       ),
     );

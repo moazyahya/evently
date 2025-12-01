@@ -1,7 +1,10 @@
 import 'package:evently/common/app_assets.dart';
 import 'package:evently/common/network/auth_services.dart';
+import 'package:evently/common/network/events_services.dart';
 import 'package:evently/common/widgets/snakebar_helper.dart';
+import 'package:evently/l10n/app_localizations.dart';
 import 'package:evently/models/user_model.dart';
+import 'package:evently/providers/app_setteing_provider.dart';
 import 'package:evently/screens/auth/forget_password_screen.dart';
 import 'package:evently/screens/auth/sign_screen.dart';
 import 'package:evently/common/theme/app_colors.dart';
@@ -11,6 +14,8 @@ import 'package:evently/common/widgets/custom_textFilled.dart';
 import 'package:evently/screens/home/main_layer.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
+import 'package:provider/provider.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -45,12 +50,14 @@ class _LoginScreenState extends State<LoginScreen> {
                     ).hasMatch(value ?? "");
 
                     if (isValidEmail == false) {
-                      return "Email Not Vailed";
+                      return AppLocalizations.of(context)!.invalidEmail;
                     }
                     return null;
                   },
                   controller: emailController,
-                  hintText: 'Email', //TODO:Localization
+                  hintText: AppLocalizations.of(
+                    context,
+                  )!.email, //TODO:Localization
                   prefixIconPath: AppAssets.mailIcon,
                 ),
                 SizedBox(height: 16),
@@ -62,10 +69,10 @@ class _LoginScreenState extends State<LoginScreen> {
                         r'^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[!@#\$&*~]).{8,}$',
                       );
                       if (value.isEmpty) {
-                        return 'Please enter password';
+                        return AppLocalizations.of(context)!.enterPassword;
                       } else {
                         if (!regex.hasMatch(value)) {
-                          return 'Enter valid password';
+                          return AppLocalizations.of(context)!.invalidPassword;
                         } else {
                           return null;
                         }
@@ -73,7 +80,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     }
                   },
                   controller: passwordController,
-                  hintText: 'password',
+                  hintText: AppLocalizations.of(context)!.password,
                   prefixIconPath: AppAssets.passwordIcon,
                 ),
 
@@ -87,7 +94,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         ).pushNamed(ForgetPasswordScreen.routeName);
                       },
                       child: Text(
-                        'Forget Password?',
+                        AppLocalizations.of(context)!.forgetPassword,
                         style: TextStyle(
                           color: AppColors.mainColor,
                           fontSize: 16,
@@ -104,7 +111,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   Center(child: CircularProgressIndicator())
                 else
                   CustomMainButton(
-                    text: 'Login',
+                    text: AppLocalizations.of(context)!.login,
                     onPressed: () async {
                       if (_formKey.currentState!.validate()) {
                         try {
@@ -117,7 +124,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           );
 
                           SnakebarHelper.showSuccessSnakeBar(
-                            "Logged in",
+                            AppLocalizations.of(context)!.loggedIn,
                             context,
                           );
                           Navigator.of(
@@ -128,6 +135,9 @@ class _LoginScreenState extends State<LoginScreen> {
                             e.toString(),
                             context,
                           );
+                          setState(() {
+                            isLoading = false;
+                          });
                         }
                       } else {
                         setState(() {
@@ -140,7 +150,9 @@ class _LoginScreenState extends State<LoginScreen> {
                 Text.rich(
                   TextSpan(
                     children: [
-                      TextSpan(text: 'Don’t Have Account ?'),
+                      TextSpan(
+                        text: AppLocalizations.of(context)!.dontHaveAccount,
+                      ),
                       TextSpan(
                         recognizer: TapGestureRecognizer()
                           ..onTap = () {
@@ -148,7 +160,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               context,
                             ).pushNamed(SignScreen.routeName);
                           },
-                        text: ' Create Account',
+                        text: AppLocalizations.of(context)!.createAccount,
                         style: TextStyle(
                           color: AppColors.mainColor,
                           fontSize: 16,
@@ -169,7 +181,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     children: [
                       Expanded(child: Divider(thickness: 1, endIndent: 16)),
                       Text(
-                        'Or',
+                        AppLocalizations.of(context)!.or,
                         style: Theme.of(context).textTheme.titleMedium!
                             .copyWith(color: AppColors.mainColor),
                       ),
@@ -179,14 +191,45 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
                 SizedBox(height: 24),
                 CustomOutlinedButton(
-                  onPressed: () {},
+                  onPressed: () async {
+                    try {
+                      var user = await EventsServices.signInWithGoogle();
+                      if (user == null) {
+                        Fluttertoast.showToast(
+                          msg: AppLocalizations.of(context)!.loginCancel,
+                          backgroundColor: Colors.red,
+                        );
+                        return;
+                      }
+                      UserModel userModel = UserModel(
+                        uid: user.user!.uid,
+                        name: user.user!.displayName ?? "",
+                        email: user.user!.email ?? "",
+                      );
+                      await AuthServices.addUserInfo(userModel);
+
+                      Fluttertoast.showToast(
+                        msg: AppLocalizations.of(context)!.loggedIn,
+                        backgroundColor: Colors.green,
+                      );
+                      Navigator.of(
+                        context,
+                      ).pushReplacementNamed(MainLayer.routname);
+                    } catch (e) {
+                      Fluttertoast.showToast(
+                        msg: AppLocalizations.of(context)!.error,
+                        backgroundColor: Colors.red,
+                      );
+                    }
+                  },
+
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     spacing: 10,
                     children: [
                       Image.asset(AppAssets.googleIcon, width: 25, height: 25),
                       Text(
-                        'Login With Google',
+                        AppLocalizations.of(context)!.loginWithGoogle,
                         style: TextStyle(
                           color: AppColors.mainColor,
                           fontSize: 20,
@@ -198,10 +241,20 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
                 SizedBox(height: 24),
                 Switch(
-                  value: true,
-                  onChanged: (value) {},
+                  value:
+                      Provider.of<AppSetteingProvider>(context).currentLocale ==
+                      'en',
+                  onChanged: (value) {
+                    Provider.of<AppSetteingProvider>(
+                      context,
+                      listen: false,
+                    ).toggleTLocal();
+                  },
+
                   activeThumbImage: AssetImage(AppAssets.enFlag),
+                  activeTrackColor: AppColors.mainColor,
                   inactiveThumbImage: AssetImage(AppAssets.arFlag),
+                  inactiveTrackColor: AppColors.mainColor,
                 ),
               ],
             ),

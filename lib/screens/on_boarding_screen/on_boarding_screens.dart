@@ -1,4 +1,5 @@
 import 'package:evently/common/app_assets.dart';
+import 'package:evently/l10n/app_localizations.dart';
 import 'package:evently/screens/auth/login_screen.dart';
 import 'package:evently/screens/on_boarding_screen/page_details.dart';
 import 'package:evently/common/theme/app_colors.dart';
@@ -33,23 +34,20 @@ class _OnBoardingScreensState extends State<OnBoardingScreens> {
                   PageDetails(
                     height: 39,
                     image: AppAssets.OnboardingImage2,
-                    text1: 'Find Events That Inspire You',
-                    text2:
-                        'Dive into a world of events crafted to fit your \n unique interests. Whether youre into live \n music, art workshops, professional networking,\n or simply discovering new experiences, we\n have something for everyone. Our curated\n recommendations will help you explore,\n connect, and make the most of every\n opportunity around you.',
+                    text1: AppLocalizations.of(context)!.page1Title,
+                    text2: AppLocalizations.of(context)!.page1Description,
                   ),
                   PageDetails(
                     height: 44,
                     image: AppAssets.OnboardingImage3,
-                    text1: 'Effortless Event Planning',
-                    text2:
-                        'Dive into a world of events crafted to fit your \n unique interests. Whether youre into live \n music, art workshops, professional networking,\n or simply discovering new experiences, we\n have something for everyone. Our curated\n recommendations will help you explore,\n connect, and make the most of every\n opportunity around you.',
+                    text1: AppLocalizations.of(context)!.page2Title,
+                    text2: AppLocalizations.of(context)!.page2Description,
                   ),
                   PageDetails(
                     height: 39,
                     image: AppAssets.OnboardingImage4,
-                    text1: 'Connect with Friends & Share \n Moments',
-                    text2:
-                        'Make every event memorable by sharing the\n experience with others. Our platform lets you\n invite friends, keep everyone in the loop, and \ncelebrate moments together. Capture and\n share the excitement with your network, so\n you can relive the highlights and cherish the\n memories.',
+                    text1: AppLocalizations.of(context)!.page3Title,
+                    text2: AppLocalizations.of(context)!.page3Description,
                   ),
                 ],
               ),

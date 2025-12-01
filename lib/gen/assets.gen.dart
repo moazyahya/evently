@@ -27,6 +27,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/ar_flag.png
   AssetGenImage get arFlag => const AssetGenImage('assets/icons/ar_flag.png');
 
+  /// File path: assets/icons/edit.svg
+  String get edit => 'assets/icons/edit.svg';
+
   /// File path: assets/icons/en_flag.png
   AssetGenImage get enFlag => const AssetGenImage('assets/icons/en_flag.png');
 
@@ -50,6 +53,9 @@ class $AssetsIconsGen {
   AssetGenImage get homeIconUnselected =>
       const AssetGenImage('assets/icons/home_icon_unselected.png');
 
+  /// File path: assets/icons/loc_icon.svg
+  String get locIcon => 'assets/icons/loc_icon.svg';
+
   /// File path: assets/icons/location_icon_selected.png
   AssetGenImage get locationIconSelected =>
       const AssetGenImage('assets/icons/location_icon_selected.png');
@@ -72,6 +78,9 @@ class $AssetsIconsGen {
   AssetGenImage get profileIconUnselected =>
       const AssetGenImage('assets/icons/profile_icon_unselected.png');
 
+  /// File path: assets/icons/search.svg
+  String get search => 'assets/icons/search.svg';
+
   /// File path: assets/icons/user_icon.svg
   String get userIcon => 'assets/icons/user_icon.svg';
 
@@ -81,24 +90,31 @@ class $AssetsIconsGen {
     sunIcon,
     allIcon,
     arFlag,
+    edit,
     enFlag,
     favIconSelected,
     favIconUnselected,
     googleIcon,
     homeIconSelected,
     homeIconUnselected,
+    locIcon,
     locationIconSelected,
     locationIconUnselected,
     mailIcon,
     passwordIcon,
     profileIconSelected,
     profileIconUnselected,
+    search,
     userIcon,
   ];
 }
 
 class $AssetsImagesGen {
   const $AssetsImagesGen();
+
+  /// File path: assets/images/BookClub_card.png
+  AssetGenImage get bookClubCard =>
+      const AssetGenImage('assets/images/BookClub_card.png');
 
   /// File path: assets/images/Onboarding_image_1.png
   AssetGenImage get onboardingImage1 =>
@@ -124,6 +140,10 @@ class $AssetsImagesGen {
   AssetGenImage get birthdayCard =>
       const AssetGenImage('assets/images/birthday_card.png');
 
+  /// File path: assets/images/eating_card.png
+  AssetGenImage get eatingCard =>
+      const AssetGenImage('assets/images/eating_card.png');
+
   /// File path: assets/images/evently_header.png
   AssetGenImage get eventlyHeader =>
       const AssetGenImage('assets/images/evently_header.png');
@@ -132,13 +152,29 @@ class $AssetsImagesGen {
   AssetGenImage get eventlyLogo =>
       const AssetGenImage('assets/images/evently_logo.png');
 
+  /// File path: assets/images/exhibition_card.png
+  AssetGenImage get exhibitionCard =>
+      const AssetGenImage('assets/images/exhibition_card.png');
+
   /// File path: assets/images/forget_pass_image.png
   AssetGenImage get forgetPassImage =>
       const AssetGenImage('assets/images/forget_pass_image.png');
 
+  /// File path: assets/images/gaming_card.png
+  AssetGenImage get gamingCard =>
+      const AssetGenImage('assets/images/gaming_card.png');
+
+  /// File path: assets/images/holiday_card.png
+  AssetGenImage get holidayCard =>
+      const AssetGenImage('assets/images/holiday_card.png');
+
   /// File path: assets/images/meeting_card.png
   AssetGenImage get meetingCard =>
       const AssetGenImage('assets/images/meeting_card.png');
+
+  /// File path: assets/images/routeLogoo.png
+  AssetGenImage get routeLogoo =>
+      const AssetGenImage('assets/images/routeLogoo.png');
 
   /// File path: assets/images/workshop_card.png
   AssetGenImage get workshopCard =>
@@ -146,16 +182,22 @@ class $AssetsImagesGen {
 
   /// List of all assets
   List<AssetGenImage> get values => [
+    bookClubCard,
     onboardingImage1,
     onboardingImage2,
     onboardingImage3,
     onboardingImage4,
     sportCard,
     birthdayCard,
+    eatingCard,
     eventlyHeader,
     eventlyLogo,
+    exhibitionCard,
     forgetPassImage,
+    gamingCard,
+    holidayCard,
     meetingCard,
+    routeLogoo,
     workshopCard,
   ];
 }

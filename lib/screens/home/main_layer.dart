@@ -1,7 +1,16 @@
+import 'package:evently/common/network/auth_services.dart';
 import 'package:evently/common/theme/app_colors.dart';
 import 'package:evently/gen/assets.gen.dart';
-import 'package:evently/screens/home/tabs/home_tab/home_tab.dart';
+import 'package:evently/l10n/app_localizations.dart';
+import 'package:evently/models/user_model.dart';
+import 'package:evently/providers/auth_provider.dart';
+import 'package:evently/screens/home/new_event/new_event.dart';
+import 'package:evently/screens/home/tabs/fav_tab.dart';
+import 'package:evently/screens/home/tabs/home_tab.dart';
+import 'package:evently/screens/home/tabs/profile_tab.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class MainLayer extends StatefulWidget {
   const MainLayer({super.key});
@@ -15,9 +24,26 @@ class _MainLayerState extends State<MainLayer> {
   List<Widget> tabs = [
     HomeTab(),
     Container(color: Colors.amber),
-    Container(color: Colors.blue),
-    Container(color: Colors.red),
+    FavTab(),
+    ProfileTab(),
   ];
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    initiateUser();
+  }
+
+  initiateUser() async {
+    UserModel? user = await AuthServices.getUserInfo(
+      FirebaseAuth.instance.currentUser!.uid,
+    );
+    Provider.of<CurrentAuthProvider>(
+      context,
+      listen: false,
+    ).setCurrentUser(user!);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -30,7 +56,9 @@ class _MainLayerState extends State<MainLayer> {
           color: AppColors.lightBgColor,
         ),
         child: FloatingActionButton(
-          onPressed: () {},
+          onPressed: () {
+            Navigator.of(context).pushNamed(NewEvent.routeName);
+          },
           backgroundColor: Theme.of(
             context,
           ).bottomNavigationBarTheme.backgroundColor,
@@ -61,7 +89,7 @@ class _MainLayerState extends State<MainLayer> {
                 width: 20,
                 height: 20,
               ),
-              label: 'Home', //TODO:Localization
+              label: AppLocalizations.of(context)!.home, //TODO:Localization
             ),
             BottomNavigationBarItem(
               activeIcon: Image.asset(
@@ -74,7 +102,7 @@ class _MainLayerState extends State<MainLayer> {
                 width: 20,
                 height: 20,
               ),
-              label: 'Location',
+              label: AppLocalizations.of(context)!.location,
             ),
             BottomNavigationBarItem(
               activeIcon: Image.asset(
@@ -87,7 +115,7 @@ class _MainLayerState extends State<MainLayer> {
                 width: 20,
                 height: 20,
               ),
-              label: 'Favourite',
+              label: AppLocalizations.of(context)!.favourite,
             ),
             BottomNavigationBarItem(
               activeIcon: Image.asset(
@@ -100,7 +128,7 @@ class _MainLayerState extends State<MainLayer> {
                 width: 20,
                 height: 20,
               ),
-              label: 'Profile',
+              label: AppLocalizations.of(context)!.profile,
             ),
           ],
         ),

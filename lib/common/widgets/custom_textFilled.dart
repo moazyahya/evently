@@ -11,6 +11,10 @@ class CustomTextfilled extends StatefulWidget {
     this.validator,
     super.key,
     this.isPassword = false,
+    this.borderColor,
+    this.iconColor,
+    this.textStyle,
+    this.maxLines = 1,
   });
   final String? title;
   final String? hintText;
@@ -18,7 +22,10 @@ class CustomTextfilled extends StatefulWidget {
   final TextEditingController? controller;
   final String? Function(String?)? validator;
   final bool isPassword;
-
+  final Color? borderColor;
+  final Color? iconColor;
+  final TextStyle? textStyle;
+  final int? maxLines;
   @override
   State<CustomTextfilled> createState() => _CustomTextfilledState();
 }
@@ -32,14 +39,17 @@ class _CustomTextfilledState extends State<CustomTextfilled> {
       children: [
         if (widget.title != null)
           Text(widget.title!, style: Theme.of(context).textTheme.titleMedium),
+        SizedBox(height: 8),
         TextFormField(
+          maxLines: widget.maxLines,
           autovalidateMode: AutovalidateMode.onUserInteraction,
           obscureText: isPassword,
           controller: widget.controller,
           validator: widget.validator,
           decoration: InputDecoration(
             hintText: widget.hintText,
-            hintStyle: Theme.of(context).textTheme.titleMedium,
+            hintStyle:
+                widget.textStyle ?? Theme.of(context).textTheme.titleMedium,
             suffixIcon: widget.isPassword
                 ? IconButton(
                     onPressed: () {
@@ -60,7 +70,7 @@ class _CustomTextfilledState extends State<CustomTextfilled> {
                       width: 24,
                       height: 24,
                       colorFilter: ColorFilter.mode(
-                        Theme.of(context).hintColor,
+                        widget.iconColor ?? Theme.of(context).hintColor,
                         BlendMode.srcIn,
                       ),
                     ),
@@ -83,7 +93,9 @@ class _CustomTextfilledState extends State<CustomTextfilled> {
   InputBorder _getBorderStyle() {
     return OutlineInputBorder(
       borderRadius: BorderRadius.circular(16),
-      borderSide: BorderSide(color: Theme.of(context).shadowColor),
+      borderSide: BorderSide(
+        color: widget.borderColor ?? Theme.of(context).shadowColor,
+      ),
     );
   }
 }

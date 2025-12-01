@@ -1,5 +1,6 @@
 import 'package:evently/common/app_assets.dart';
 import 'package:evently/common/widgets/custom_main_button.dart';
+import 'package:evently/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 class ForgetPasswordScreen extends StatelessWidget {
@@ -9,7 +10,7 @@ class ForgetPasswordScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('Forget Password')),
+      appBar: AppBar(title: Text(AppLocalizations.of(context)!.forgetPassword)),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16.0),
         child: Column(
@@ -17,7 +18,7 @@ class ForgetPasswordScreen extends StatelessWidget {
             Image.asset(AppAssets.forgetPassImage),
             SizedBox(height: 24),
             CustomMainButton(
-              text: 'Reset Password',
+              text: AppLocalizations.of(context)!.resetPassword,
               onPressed: () {},
             ), //TODO:localization
           ],

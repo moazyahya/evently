@@ -1,8 +1,16 @@
+import 'package:evently/models/event_model.dart';
+
 class UserModel {
   String email;
   String name;
   String? uid;
-  UserModel({required this.email, required this.name, this.uid});
+  List<EventModel>? favEvents;
+  UserModel({
+    required this.email,
+    required this.name,
+    this.uid,
+    this.favEvents,
+  });
 
   Map<String, dynamic> toJson() {
     return {"name": name, "email": email, "uid": uid};
