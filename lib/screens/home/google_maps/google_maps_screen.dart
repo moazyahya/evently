@@ -6,7 +6,10 @@ import 'package:location/location.dart' as loc;
 import 'package:geocoding/geocoding.dart';
 
 class GoogleMapsScreen extends StatefulWidget {
-  const GoogleMapsScreen({super.key});
+  final double? initialLat;
+  final double? initialLng;
+
+  const GoogleMapsScreen({super.key, this.initialLat, this.initialLng});
   static const String routName = '/GoogleMapsScreen';
 
   @override
@@ -22,7 +25,20 @@ class _GoogleMapsScreenState extends State<GoogleMapsScreen> {
   @override
   void initState() {
     super.initState();
-    initializeMap();
+
+    if (widget.initialLat != null && widget.initialLng != null) {
+      // لو جاي من EditEvent، خلي الموقع الابتدائي موجود
+      initialLocation = LatLng(widget.initialLat!, widget.initialLng!);
+      selectedLocation = initialLocation;
+      markers.add(
+        Marker(
+          markerId: MarkerId("selected-location"),
+          position: initialLocation!,
+        ),
+      );
+    } else {
+      initializeMap();
+    }
   }
 
   @override
@@ -78,8 +94,7 @@ class _GoogleMapsScreenState extends State<GoogleMapsScreen> {
                           Placemark place = placemarks.first;
 
                           String address =
-                              '${place.locality},${place.country}' ??
-                              ''; // اسم البلد فقط
+                              '${place.locality}, ${place.country}'; // المدينة + الدولة
 
                           Navigator.pop(context, {
                             'address': address,
@@ -136,6 +151,13 @@ class _GoogleMapsScreenState extends State<GoogleMapsScreen> {
     final locationData = await location.getLocation();
     setState(() {
       initialLocation = LatLng(locationData.latitude!, locationData.longitude!);
+      selectedLocation = initialLocation;
+      markers.add(
+        Marker(
+          markerId: MarkerId("selected-location"),
+          position: initialLocation!,
+        ),
+      );
     });
   }
 }

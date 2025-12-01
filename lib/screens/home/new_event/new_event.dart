@@ -173,7 +173,10 @@ class _NewEventState extends State<NewEvent> {
                         SizedBox(width: 10),
                         Expanded(
                           child: Text(
-                            selectedAddress ?? 'Choose Location',
+                            selectedAddress ??
+                                AppLocalizations.of(context)!.chooseLocation,
+                            style: Theme.of(context).textTheme.titleMedium!
+                                .copyWith(color: AppColors.mainColor),
                             overflow: TextOverflow.ellipsis,
                           ),
                         ),

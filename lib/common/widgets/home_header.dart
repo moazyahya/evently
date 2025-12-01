@@ -85,7 +85,9 @@ class HomeHeader extends StatelessWidget {
                         ).toggleTLocal();
                       },
                       child: Text(
-                        'EN',
+                        Localizations.localeOf(
+                          context,
+                        ).languageCode.toUpperCase(),
                         style: TextStyle(
                           color: Theme.of(
                             context,

@@ -7,6 +7,7 @@ import 'package:evently/providers/auth_provider.dart';
 import 'package:evently/screens/home/new_event/new_event.dart';
 import 'package:evently/screens/home/tabs/fav_tab.dart';
 import 'package:evently/screens/home/tabs/home_tab.dart';
+import 'package:evently/screens/home/tabs/location_tab.dart';
 import 'package:evently/screens/home/tabs/profile_tab.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
@@ -21,12 +22,7 @@ class MainLayer extends StatefulWidget {
 
 class _MainLayerState extends State<MainLayer> {
   int currentIndex = 0;
-  List<Widget> tabs = [
-    HomeTab(),
-    Container(color: Colors.amber),
-    FavTab(),
-    ProfileTab(),
-  ];
+  List<Widget> tabs = [HomeTab(), LocationTab(), FavTab(), ProfileTab()];
   @override
   void initState() {
     // TODO: implement initState

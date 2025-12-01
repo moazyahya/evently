@@ -7,6 +7,7 @@ import 'package:evently/gen/assets.gen.dart';
 import 'package:evently/l10n/app_localizations.dart';
 import 'package:evently/models/category_model.dart';
 import 'package:evently/models/event_model.dart';
+import 'package:evently/screens/home/google_maps/google_maps_screen.dart';
 import 'package:evently/screens/home/main_layer.dart';
 import 'package:evently/screens/home/tabs/home_tab.dart';
 import 'package:flutter/material.dart';
@@ -36,6 +37,9 @@ class _EditEventState extends State<EditEvent> {
     descripctionController.text = widget.eventModel.des;
   }
 
+  String? selectedAddress;
+  double? latitude;
+  double? longitude;
   DateTime? selectedDate;
   TimeOfDay? selectedTime;
   TextEditingController titleController = TextEditingController();
@@ -186,57 +190,63 @@ class _EditEventState extends State<EditEvent> {
                       style: Theme.of(context).textTheme.titleMedium,
                     ),
                     SizedBox(height: 8),
-                    TextField(
-                      decoration: InputDecoration(
-                        hintText: AppLocalizations.of(context)!.chooseLocation,
-                        hintStyle: Theme.of(context).textTheme.titleMedium!
-                            .copyWith(color: AppColors.mainColor),
-                        suffixIcon: Icon(
-                          Icons.arrow_forward_ios,
-                          color: AppColors.mainColor,
-                          size: 20,
+                    InkWell(
+                      onTap: () async {
+                        final result = await Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (_) => GoogleMapsScreen()),
+                        );
+                        if (result != null && result is Map<String, dynamic>) {
+                          setState(() {
+                            selectedAddress = result['address'];
+                            latitude = result['latitude'];
+                            longitude = result['longitude'];
+                          });
+                        }
+                      },
+                      child: Container(
+                        width: double.infinity,
+                        height: 64,
+                        decoration: BoxDecoration(
+                          border: Border.all(color: AppColors.mainColor),
+                          borderRadius: BorderRadius.circular(16),
                         ),
-
-                        prefixIcon: Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child: Container(
-                            width: 46,
-                            height: 46,
-                            padding: EdgeInsets.all(12),
-                            decoration: BoxDecoration(
-                              color: AppColors.mainColor,
-                              borderRadius: BorderRadius.circular(8),
-                            ),
-                            child: Center(
-                              child: SvgPicture.asset(
-                                Assets.icons.locIcon,
-                                colorFilter: ColorFilter.mode(
-                                  Theme.of(context).scaffoldBackgroundColor,
-                                  BlendMode.srcIn,
+                        child: Row(
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: Container(
+                                width: 46,
+                                height: 46,
+                                padding: EdgeInsets.all(12),
+                                decoration: BoxDecoration(
+                                  color: AppColors.mainColor,
+                                  borderRadius: BorderRadius.circular(8),
+                                ),
+                                child: Center(
+                                  child: SvgPicture.asset(
+                                    Assets.icons.locIcon,
+                                    colorFilter: ColorFilter.mode(
+                                      Colors.white,
+                                      BlendMode.srcIn,
+                                    ),
+                                  ),
                                 ),
                               ),
                             ),
-                          ),
-                        ),
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(16),
-                          borderSide: BorderSide(color: AppColors.mainColor),
-                        ),
-                        enabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(16),
-                          borderSide: BorderSide(color: AppColors.mainColor),
-                        ),
-                        disabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(16),
-                          borderSide: BorderSide(color: AppColors.mainColor),
-                        ),
-                        focusedBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(16),
-                          borderSide: BorderSide(color: AppColors.mainColor),
-                        ),
-                        errorBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(16),
-                          borderSide: BorderSide(color: AppColors.errorColor),
+                            SizedBox(width: 10),
+                            Expanded(
+                              child: Text(
+                                selectedAddress ??
+                                    widget.eventModel.location.toString(),
+                                style: Theme.of(context).textTheme.titleMedium!
+                                    .copyWith(color: AppColors.mainColor),
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                            Icon(Icons.arrow_forward_ios, size: 20),
+                            SizedBox(width: 5),
+                          ],
                         ),
                       ),
                     ),
@@ -258,6 +268,9 @@ class _EditEventState extends State<EditEvent> {
 
                       try {
                         EventModel updatedEvent = EventModel(
+                          latitude: latitude,
+                          longitude: longitude,
+                          location: selectedAddress,
                           id: widget.eventModel.id,
                           categoryId: selectedCategory.id,
                           title: titleController.text.isNotEmpty
