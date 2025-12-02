@@ -65,7 +65,7 @@ class MainOnboardingScreen extends StatelessWidget {
                           ).toggleTLocal();
                         },
                         activeThumbImage: AssetImage(AppAssets.enFlag),
-                        activeThumbColor: Colors.black,
+                        activeThumbColor: AppColors.mainColor,
                         inactiveThumbColor: Colors.white,
                         inactiveThumbImage: AssetImage(AppAssets.arFlag),
                       ),

@@ -132,6 +132,10 @@ class $AssetsImagesGen {
   AssetGenImage get onboardingImage4 =>
       const AssetGenImage('assets/images/Onboarding_image_4.png');
 
+  /// File path: assets/images/Splash_logo.png
+  AssetGenImage get splashLogo =>
+      const AssetGenImage('assets/images/Splash_logo.png');
+
   /// File path: assets/images/Sport_card.png
   AssetGenImage get sportCard =>
       const AssetGenImage('assets/images/Sport_card.png');
@@ -176,6 +180,18 @@ class $AssetsImagesGen {
   AssetGenImage get routeLogoo =>
       const AssetGenImage('assets/images/routeLogoo.png');
 
+  /// File path: assets/images/route_brand.png
+  AssetGenImage get routeBrand =>
+      const AssetGenImage('assets/images/route_brand.png');
+
+  /// File path: assets/images/splash_screen_light.png
+  AssetGenImage get splashScreenLight =>
+      const AssetGenImage('assets/images/splash_screen_light.png');
+
+  /// File path: assets/images/splash_screen_night.png
+  AssetGenImage get splashScreenNight =>
+      const AssetGenImage('assets/images/splash_screen_night.png');
+
   /// File path: assets/images/workshop_card.png
   AssetGenImage get workshopCard =>
       const AssetGenImage('assets/images/workshop_card.png');
@@ -187,6 +203,7 @@ class $AssetsImagesGen {
     onboardingImage2,
     onboardingImage3,
     onboardingImage4,
+    splashLogo,
     sportCard,
     birthdayCard,
     eatingCard,
@@ -198,8 +215,21 @@ class $AssetsImagesGen {
     holidayCard,
     meetingCard,
     routeLogoo,
+    routeBrand,
+    splashScreenLight,
+    splashScreenNight,
     workshopCard,
   ];
+}
+
+class $AssetsMapStyleGen {
+  const $AssetsMapStyleGen();
+
+  /// File path: assets/map_style/map_style.json
+  String get mapStyle => 'assets/map_style/map_style.json';
+
+  /// List of all assets
+  List<String> get values => [mapStyle];
 }
 
 class Assets {
@@ -207,6 +237,7 @@ class Assets {
 
   static const $AssetsIconsGen icons = $AssetsIconsGen();
   static const $AssetsImagesGen images = $AssetsImagesGen();
+  static const $AssetsMapStyleGen mapStyle = $AssetsMapStyleGen();
 }
 
 class AssetGenImage {

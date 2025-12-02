@@ -90,7 +90,6 @@ class _LocationTabState extends State<LocationTab> {
                   scrollGesturesEnabled: true,
                 ),
 
-                /// --------- EVENTS LIST ---------
                 Column(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [

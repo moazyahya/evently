@@ -74,7 +74,10 @@
   "noFavEvents":"لا يوجد فعاليات مفضله ",
   "loginCancel":"تم انهاء تسجيل الدخول ",
   "loggedOutSuccess":"تم تسجيل الخروج بنجاح ",
-   "loggedOutFailed":"فشل تسجيل الخروج "
+  "loggedOutFailed":"فشل تسجيل الخروج ",
+  "saveLoc":"حفظ الموقع ",
+  "selectLoc":"اختار الموقع اولا ",
+   "tapToSelectLoc":"اضغط علي الخريطه لاختيار الموقع"
   }
 
   

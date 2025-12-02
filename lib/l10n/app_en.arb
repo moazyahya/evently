@@ -74,7 +74,11 @@
   "noFavEvents":"No Favourite Events",
   "loginCancel":"LoggedIn Cancel",
   "loggedOutSuccess":"Logout Success",
-  "loggedOutFailed":"Logout Failed"
+  "loggedOutFailed":"Logout Failed",
+  "saveLoc":"Save Location",
+  "selectLoc":"Please select a location first",
+  "tapToSelectLoc":"Tap on map to select location"
+
 
 
 

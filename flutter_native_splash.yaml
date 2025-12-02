@@ -1,0 +1,25 @@
+flutter_native_splash:
+
+  android: true
+  ios: true
+
+  color: "#F2FEFF"  # REQUIRED
+  color_dark: "#101127"
+
+  image: assets/images/Splash_logo_light.png
+  image_dark: assets/images/Splash_logo_dark.png
+
+  fullscreen: true
+
+  android_12:
+    color: "#F2FEFF"
+    color_dark: "#101127"
+
+    image: assets/images/Splash_logo_light.png
+    image_dark: assets/images/Splash_logo_dark.png
+
+    icon_background_color: "#F2FEFF"
+    icon_background_color_dark: "#101127"
+
+    branding: assets/images/route_brand.png
+    branding_dark: assets/images/route_brand.png

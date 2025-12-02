@@ -233,4 +233,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get loggedOutFailed => 'Logout Failed';
+
+  @override
+  String get saveLoc => 'Save Location';
+
+  @override
+  String get selectLoc => 'Please select a location first';
+
+  @override
+  String get tapToSelectLoc => 'Tap on map to select location';
 }

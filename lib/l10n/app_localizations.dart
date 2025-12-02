@@ -541,6 +541,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Logout Failed'**
   String get loggedOutFailed;
+
+  /// No description provided for @saveLoc.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Location'**
+  String get saveLoc;
+
+  /// No description provided for @selectLoc.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select a location first'**
+  String get selectLoc;
+
+  /// No description provided for @tapToSelectLoc.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap on map to select location'**
+  String get tapToSelectLoc;
 }
 
 class _AppLocalizationsDelegate

@@ -1,4 +1,5 @@
 import 'package:evently/common/theme/app_colors.dart';
+import 'package:evently/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -27,7 +28,6 @@ class _GoogleMapsScreenState extends State<GoogleMapsScreen> {
     super.initState();
 
     if (widget.initialLat != null && widget.initialLng != null) {
-      // لو جاي من EditEvent، خلي الموقع الابتدائي موجود
       initialLocation = LatLng(widget.initialLat!, widget.initialLng!);
       selectedLocation = initialLocation;
       markers.add(
@@ -103,12 +103,12 @@ class _GoogleMapsScreenState extends State<GoogleMapsScreen> {
                           });
                         } else {
                           Fluttertoast.showToast(
-                            msg: "Please select a location first",
+                            msg: AppLocalizations.of(context)!.selectLoc,
                           );
                         }
                       },
                       child: Text(
-                        "Save Location",
+                        AppLocalizations.of(context)!.saveLoc,
                         style: TextStyle(fontSize: 18, color: Colors.white),
                       ),
                     ),
@@ -121,7 +121,7 @@ class _GoogleMapsScreenState extends State<GoogleMapsScreen> {
                       height: 60,
                       child: Center(
                         child: Text(
-                          'Tap on map to select location',
+                          AppLocalizations.of(context)!.tapToSelectLoc,
                           style: Theme.of(context).textTheme.titleMedium!
                               .copyWith(color: Colors.white),
                         ),

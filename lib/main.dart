@@ -15,24 +15,31 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'firebase_options.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+
+  final prefs = await SharedPreferences.getInstance();
+  final bool isFirstTime = prefs.getBool('isFirstTime') ?? true;
+
   runApp(
     MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (context) => AppSetteingProvider()),
-        ChangeNotifierProvider(create: (context) => CurrentAuthProvider()),
+        ChangeNotifierProvider(create: (_) => AppSetteingProvider()),
+        ChangeNotifierProvider(create: (_) => CurrentAuthProvider()),
       ],
-      child: const MyApp(),
+      child: MyApp(isFirstTime: isFirstTime),
     ),
   );
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  final bool isFirstTime;
+
+  const MyApp({super.key, required this.isFirstTime});
 
   @override
   Widget build(BuildContext context) {
@@ -43,7 +50,6 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
-
       themeMode: Provider.of<AppSetteingProvider>(context).currentThemeMode,
       routes: {
         LoginScreen.routeName: (_) => LoginScreen(),
@@ -56,9 +62,11 @@ class MyApp extends StatelessWidget {
         HomeTab.routeName: (_) => HomeTab(),
         GoogleMapsScreen.routName: (_) => GoogleMapsScreen(),
       },
-      initialRoute: FirebaseAuth.instance.currentUser?.uid == null
-          ? LoginScreen.routeName
-          : MainLayer.routname,
+      initialRoute: isFirstTime
+          ? MainOnboardingScreen.routName
+          : (FirebaseAuth.instance.currentUser?.uid == null
+                ? LoginScreen.routeName
+                : MainLayer.routname),
     );
   }
 }

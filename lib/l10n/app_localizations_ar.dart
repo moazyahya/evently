@@ -233,4 +233,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get loggedOutFailed => 'فشل تسجيل الخروج ';
+
+  @override
+  String get saveLoc => 'حفظ الموقع ';
+
+  @override
+  String get selectLoc => 'اختار الموقع اولا ';
+
+  @override
+  String get tapToSelectLoc => 'اضغط علي الخريطه لاختيار الموقع';
 }
